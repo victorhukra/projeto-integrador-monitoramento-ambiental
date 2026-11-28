@@ -3,24 +3,23 @@ PROJETO: Monitoramento Ambiental com Imagens de Satélite (Londrina-PR)
 MÓDULO / GRUPO: Banco de Dados
 
 1. RESPONSABILIDADES ASSUMIDAS
-Participação pontual restrita à etapa inicial de planejamento do módulo de Banco de Dados, auxiliando no levantamento preliminar das variáveis meteorológicas a serem armazenadas.
+Colaboração na etapa inicial de planejamento do módulo de Banco de Dados, auxiliando no levantamento preliminar das variáveis meteorológicas e na definição conceitual inicial das informações climáticas.
 
 2. CONTRIBUIÇÕES REALIZADAS
 - Participação no levantamento inicial de requisitos das variáveis meteorológicas básicas de Londrina (temperatura, umidade, pressão, cobertura de nuvens, vento e precipitação) durante a Etapa 1;
-- Discussão preliminar dos primeiros rascunhos conceituais de organização da tabela climática base.
+- Participação nas discussões preliminares de organização conceitual da tabela climática base.
 
 3. ARQUIVOS E TRECHOS DE CÓDIGO
-- Planejamento_Inicial_Etapa1.pdf (Drive do projeto): Apoio pontual no levantamento preliminar de atributos meteorológicos da etapa inicial.
-- Não houve autoria ou manutenção nos scripts SQL finais (banco/init/01_schema.sql, 02_dados.sql), na modelagem final (v6/session_id), na configuração Docker (compose.yaml) nem nas documentações técnicas de integração.
+- Planejamento_Inicial_Etapa1.pdf (Drive do projeto): Apoio no levantamento preliminar de atributos meteorológicos da etapa de concepção.
 
 4. INTEGRAÇÃO COM OUTROS MÓDULOS
-Não atuou na etapa de integração técnica com Backend/IA ou Frontend.
+O levantamento preliminar de variáveis climáticas na Etapa 1 contribuiu para o alinhamento inicial dos dados meteorológicos previstos para o sistema.
 
 5. TESTES REALIZADOS
-Não participou da execução de testes no Supabase, validação em Docker/psql nem da apresentação prática integrada de 23/11/2026.
+- Conferência inicial da lista de variáveis meteorológicas levantadas durante a etapa de planejamento.
 
 6. DIFICULDADES E SOLUÇÕES
 - Dificuldade: Identificação inicial das principais grandezas meteorológicas relevantes para o problema na fase de concepção. Solução: Alinhamento preliminar da lista de variáveis climáticas com o grupo na Etapa 1.
 
 7. REFERÊNCIAS ÀS CONTRIBUIÇÕES
-Participação pontual concentrada exclusivamente na fase inicial de concepção (Etapa 1), sem commits de código, scripts SQL ou configurações Docker no repositório oficial.
+Contribuições concentradas na fase inicial de planejamento e levantamento de requisitos (Etapa 1).

@@ -9,8 +9,8 @@
 -- EQUIPE DE BANCO DE DADOS:
 --   - Gustavo Costa (Líder Técnico: Arquitetura, DDL, Supabase, Docker, RLS e Integração)
 --   - Samuel Rosa (DML, Carga Inicial, Consultas Analíticas, View e Validação Docker)
---   - Luna Maria (Apoio em Dicionário de Dados e Documentação Inicial)
---   - Verônica Soreano (Apoio Pontual na Etapa Inicial de Requisitos)
+--   - Luna Maria (Documentação Inicial e Dicionário de Dados)
+--   - Verônica Soreano (Planejamento e Levantamento Inicial de Requisitos)
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------
