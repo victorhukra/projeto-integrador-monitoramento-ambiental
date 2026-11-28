@@ -2,13 +2,20 @@
 -- PROJETO INTEGRADOR - UTFPR (CÂMPUS LONDRINA)
 -- SCRIPT OPCIONAL: IMPORTAÇÃO COMPLETA DAS 59.160 HORAS VIA CSV EXTERNO
 --
--- USO: Caso deseje carregar o dataset integral (dataset_weather.csv, ~12 MB)
---      no container Docker local (PostgreSQL 15), execute no PowerShell:
+-- FINALIDADE:
+--   Carrega integralmente o arquivo dataset_weather.csv (~12 MB, 2020-2026)
+--   no container Docker local (PostgreSQL 15) sem duplicar registros já
+--   inseridos pela carga inicial (banco/init/02_dados.sql).
 --
---   Get-Content -Raw dataset_weather.csv | docker compose exec -T banco psql -U postgres -d projeto_integrador -f -
---   (ou monte o arquivo em /tmp/dataset_weather.csv e rode este script)
+-- COMO EXECUTAR (PowerShell, na raiz do repositório):
+--   1. Copie o CSV para dentro do container:
+--      docker cp caminho\dataset_weather.csv postgres_monitoramento_londrina:/tmp/dataset_weather.csv
+--   2. Execute este script SQL no banco:
+--      Get-Content -Raw banco/scripts/importar_dataset_completo.sql | docker compose exec -T banco psql -U postgres -d projeto_integrador
 -- ============================================================================
 
+-- Etapa 1: Tabela temporária de staging espelhando exatamente as 22 colunas
+-- brutas do CSV original (incluindo colunas auxiliares descartadas depois).
 CREATE TEMP TABLE tmp_weather_csv (
     time TIMESTAMP,
     image_link VARCHAR(500),
@@ -34,9 +41,13 @@ CREATE TEMP TABLE tmp_weather_csv (
     precipitation NUMERIC(5, 2)
 );
 
--- Exemplo de leitura via caminho montado no container:
+-- Etapa 2: Ingestão em lote de alta velocidade via comando nativo COPY
 COPY tmp_weather_csv FROM '/tmp/dataset_weather.csv' WITH (FORMAT csv, HEADER true);
 
+-- Etapa 3: Projeção e saneamento para a tabela definitiva (dataset_weather_goes)
+--   - ROUND(weather_code)::INT converte códigos WMO decimais do CSV para inteiro;
+--   - COALESCE(precipitation, 0.0) evita valores nulos na coluna de chuva;
+--   - ON CONFLICT (time) DO NOTHING ignora horários já carregados no init.
 INSERT INTO dataset_weather_goes (
     time, image_link, temperature_2m, relative_humidity_2m, dew_point_2m,
     apparent_temperature, weather_code, cloud_cover, pressure_msl,
@@ -49,4 +60,5 @@ SELECT
 FROM tmp_weather_csv
 ON CONFLICT (time) DO NOTHING;
 
+-- Etapa 4: Remoção explícita da tabela temporária de staging
 DROP TABLE tmp_weather_csv;

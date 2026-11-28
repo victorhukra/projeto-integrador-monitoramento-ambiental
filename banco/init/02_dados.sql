@@ -5,12 +5,19 @@
 -- ARQUIVO: banco/init/02_dados.sql
 -- CONTEÚDO: 792 medições horárias reais de Londrina-PR
 --           (2020-01-01, 2020-09-30, 2024-01-15 e todo Setembro/2026),
---           além de estatísticas GOES-16 e 3 previsões iniciais de exemplo.
--- NOTA: Mantido abaixo de 1 MB para conformidade com scripts/check_staged.py.
---       Para carga completa das 59.160 horas via CSV externo, consulte
---       banco/scripts/importar_dataset_completo.sql.
+--           além de 2 estatísticas térmicas GOES-16 e 3 previsões iniciais (v6).
+-- DECISÃO TÉCNICA: Amostra leve (~146 KB) para manter o repositório ágil no
+--                  GitHub e garantir inicialização instantânea no Docker.
+--                  Para carga integral das 59.160 horas via CSV externo,
+--                  execute banco/scripts/importar_dataset_completo.sql.
 -- ============================================================================
 
+-- ----------------------------------------------------------------------------
+-- 1. CARGA DA SÉRIE METEOROLÓGICA HORÁRIA (dataset_weather_goes)
+-- Insere 792 medições reais (com link da imagem GOES-16 correspondente).
+-- O clause ON CONFLICT (time) DO NOTHING garante idempotência caso o script
+-- seja reexecutado manualmente, evitando violação do índice único de horário.
+-- ----------------------------------------------------------------------------
 INSERT INTO dataset_weather_goes (
     time, image_link, temperature_2m, relative_humidity_2m, dew_point_2m,
     apparent_temperature, weather_code, cloud_cover, pressure_msl,
@@ -810,7 +817,11 @@ INSERT INTO dataset_weather_goes (
 ('2026-09-30 23:00:00', 'dataset_goes/samples/2026/10/01/OR_ABI-L2-MCMIPF-M6_G19_s20262740200204_e20262740209524_c20262740210004.npz', 23.6, 76, 19.1, 25.7, 2, 52, 1012.0, 2.36, 0.0)
 ON CONFLICT (time) DO NOTHING;
 
--- Estatísticas térmicas de referência do satélite GOES-16 (Banda 13)
+-- ----------------------------------------------------------------------------
+-- 2. ESTATÍSTICAS TÉRMICAS DO SATÉLITE GOES-16 (caracteristicas_goes_stat)
+-- Utiliza INSERT ... SELECT para resolver dinamicamente a FK weather_id
+-- a partir de horários reais já inseridos em dataset_weather_goes.
+-- ----------------------------------------------------------------------------
 INSERT INTO caracteristicas_goes_stat (weather_id, media, desvio_padrao, minimo, maximo, mediana)
 SELECT id, 281.450, 14.210, 224.800, 298.120, 285.300
 FROM dataset_weather_goes WHERE time = '2026-09-30 13:00:00'
@@ -821,7 +832,12 @@ SELECT id, 291.120, 4.850, 278.400, 299.600, 292.050
 FROM dataset_weather_goes WHERE time = '2026-09-30 05:00:00'
 ON CONFLICT DO NOTHING;
 
--- Previsões iniciais de exemplo (Modelo v6) para demonstração imediata
+-- ----------------------------------------------------------------------------
+-- 3. PREVISÕES INICIAIS DE EXEMPLO - MODELO v6 (resultados_previsoes_ia)
+-- Realiza self-join entre o instante T e a hora anterior (T - 1h) para
+-- preencher todas as features meteorológicas e as FKs de rastreabilidade.
+-- ON CONFLICT (request_id) DO NOTHING protege a chave de idempotência UUID.
+-- ----------------------------------------------------------------------------
 INSERT INTO resultados_previsoes_ia (
     request_id, reference_time, previous_reference_time,
     forecast_start, forecast_end, temperature_2m, relative_humidity_2m,

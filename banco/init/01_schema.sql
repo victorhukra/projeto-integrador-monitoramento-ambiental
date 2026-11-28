@@ -7,10 +7,10 @@
 -- LOCALIDADE: Londrina - PR (Lat: -23.304000, Long: -51.186000)
 --
 -- EQUIPE DE BANCO DE DADOS:
---   - Gustavo Costa (Líder Técnico / Infraestrutura, RLS & Integração)
---   - Verônica Soreano (Modelagem Relacional & Schema DDL)
---   - Samuel Rosa (Consultas Analíticas, Índices B-Tree & Massa de Dados)
---   - Luna Maria (Governança, Dicionário de Dados & Relatórios)
+--   - Gustavo Costa (Líder Técnico: Arquitetura, DDL, Supabase, Docker, RLS e Integração)
+--   - Samuel Rosa (DML, Carga Inicial, Consultas Analíticas, View e Validação Docker)
+--   - Luna Maria (Apoio em Dicionário de Dados e Documentação Inicial)
+--   - Verônica Soreano (Apoio Pontual na Etapa Inicial de Requisitos)
 -- ============================================================================
 
 -- ----------------------------------------------------------------------------

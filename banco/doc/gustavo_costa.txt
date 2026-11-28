@@ -1,42 +1,43 @@
 NOME COMPLETO: Gustavo Costa
 PROJETO: Monitoramento Ambiental com Imagens de Satélite (Londrina-PR)
-MÓDULO / GRUPO: Banco de Dados (Líder Técnico e Arquitetura)
+MÓDULO / GRUPO: Banco de Dados (Líder Técnico, Arquitetura e Infraestrutura)
 
 1. RESPONSABILIDADES ASSUMIDAS
-Liderança técnica integral do módulo de Banco de Dados, sendo responsável direto pela arquitetura, administração do banco em nuvem (Supabase PostgreSQL 15), conteinerização completa em Docker (PostgreSQL 15), integração técnica com as equipes de Backend/IA e Frontend, segurança RLS, otimização de performance e validação automatizada do sistema.
+Liderança técnica integral do módulo de Banco de Dados em todas as etapas do projeto, sendo o responsável direto pela modelagem lógica e física final, administração do banco em nuvem (Supabase PostgreSQL 15), conteinerização completa em Docker (PostgreSQL 15), configuração do Docker Compose, segurança via Row Level Security (RLS), otimização de índices, integração técnica com as equipes de Backend/IA e Frontend, bateria de testes automatizados e condução da demonstração prática do módulo.
 
 2. CONTRIBUIÇÕES REALIZADAS
-- Concepção e implementação da arquitetura híbrida (dados tabulares relacionais no PostgreSQL e vínculo com matrizes GOES-16 via image_link);
-- Desenvolvimento e manutenção do schema final integrado (banco/init/01_schema.sql) e migrações de evolução do projeto;
-- Reestruturação completa da tabela resultados_previsoes_ia (22 colunas) para atender ao contrato do modelo de IA v6 (weather-v6-simple-mean-isotonic-v1);
-- Implementação da garantia física de idempotência no banco (request_id UUID NOT NULL UNIQUE) e especificação técnica do isolamento por sessão (session_id);
-- Desenvolvimento da query de alta performance para o Backend (junção temporal T e T-1h com cálculo de diferencial barométrico) e criação do índice B-Tree exclusivo idx_weather_goes_time_unique (< 1.5 ms);
-- Configuração das políticas de Row Level Security (RLS), isolando a gravação/leitura de previsões para a credencial service_role do Backend e liberando leitura da série climática para o Frontend;
-- Engenharia da carga automatizada no Docker (banco/init/02_dados.sql e compose.yaml) populando automaticamente o banco com amostra representativa real de 792 horas de Londrina (respeitando o limite de 1 MB do repositório) e script auxiliar (banco/scripts/importar_dataset_completo.sql) para ingestão das 59.160 horas via CSV externo;
-- Criação da suíte automatizada de 7 testes de integridade em PL/pgSQL (07_validacao_geral_sistema.sql).
+- Concepção e implementação da arquitetura híbrida (dados meteorológicos tabulares no PostgreSQL 15 vinculados às matrizes GOES-16 Banda 13 via coluna image_link);
+- Desenvolvimento integral e manutenção do schema definitivo (banco/init/01_schema.sql), abrangendo 3 tabelas, 6 índices B-Tree, View clima_atual, constraints e bloco condicional de criação de roles (compatibilidade entre Docker local e Supabase Cloud);
+- Refatoração completa da tabela resultados_previsoes_ia (23 colunas tipadas) para suportar integralmente o contrato do modelo de IA v6 (weather-v6-simple-mean-isotonic-v1);
+- Implementação da garantia física de idempotência no kernel do SGBD via request_id UUID NOT NULL UNIQUE (erro 23505 em duplicatas) e especificação/implantação do isolamento de histórico por sessão (session_id UUID + índice composto idx_previsoes_session_created);
+- Desenvolvimento da consulta temporal indexada (self-join entre T e T-1h com cálculo de variação barométrica) e do índice exclusivo idx_weather_goes_time_unique, reduzindo a latência para < 1,5 ms em 59.160 registros (0,075 ms no container Docker);
+- Configuração das políticas de Row Level Security (RLS) e privilégios (GRANT/REVOKE), restringindo leitura/gravação/exclusão em resultados_previsoes_ia apenas à credencial service_role do Backend e liberando leitura pública controlada da série climática para o Frontend;
+- Engenharia da inicialização automatizada em Docker (compose.yaml, .env.example, banco/init/01_schema.sql e banco/init/02_dados.sql) com volume persistente postgres_data, healthcheck pg_isready, carga automática de 792 horas reais de Londrina (~146 KB) e script ETL opcional (banco/scripts/importar_dataset_completo.sql) para ingestão integral das 59.160 horas via CSV;
+- Criação da suíte automatizada de 7 testes PL/pgSQL e execução da homologação full-stack em Docker (11/11 cenários aprovados), além da padronização da documentação técnica e apresentação prática integrada (23/11/2026).
 
 3. ARQUIVOS E TRECHOS DE CÓDIGO
-- banco/init/01_schema.sql: Criação condicional de roles, DDL completo das 3 tabelas, constraints, 6 índices B-Tree, View clima_atual e políticas RLS.
-- banco/init/02_dados.sql: Carga automática inicial com 792 medições horárias reais de Londrina (Setembro/2026, 2024-01-15, 2020-09-30 e 2020-01-01), estatísticas GOES-16 e 3 previsões de exemplo.
-- banco/scripts/importar_dataset_completo.sql: Script COPY com staging table temporária (tmp_weather_csv) para importação opcional das 59.160 horas completas a partir do CSV externo.
-- compose.yaml e .env.example: Configuração integrada do serviço PostgreSQL 15 (banco) junto ao Backend e Frontend, com healthcheck (pg_isready) e volume persistente (postgres_data).
-- 02_Scripts_SQL/05_consulta_entradas_previsao_t_t1.sql: Self-join temporal indexado entre T e T-1h para alimentar o modelo v6.
-- 02_Scripts_SQL/06_schema_previsoes_e_restricoes_integracao.sql: Definição da tabela de previsões, restrições e permissões do Backend.
-- 02_Scripts_SQL/07_validacao_geral_sistema.sql: Script automatizado de validação ponta a ponta do banco.
-- 03_Integracao_e_APIs/models.py, contrato_integracao_v6_backend.md e especificacao_session_id.md: Mapeamento ORM/Pydantic e especificações técnicas fornecidas ao Backend e Frontend.
+- banco/init/01_schema.sql: Bloco DO $$ de criação condicional de roles (anon, authenticated, service_role), DDL completo das tabelas dataset_weather_goes (15 colunas), caracteristicas_goes_stat (7 colunas, FK ON DELETE CASCADE) e resultados_previsoes_ia (23 colunas, FK ON DELETE SET NULL, CHECK rain_probability BETWEEN 0 AND 1), 6 índices B-Tree, View clima_atual e políticas RLS/GRANT.
+- banco/init/02_dados.sql: Estruturação da carga idempotente automática (ON CONFLICT DO NOTHING) com 792 registros horários reais (2020-01-01, 2020-09-30, 2024-01-15 e Setembro/2026), 2 registros GOES-16 e 3 previsões do modelo v6.
+- banco/scripts/importar_dataset_completo.sql: Pipeline COPY via staging table temporária (tmp_weather_csv) para importação opcional das 59.160 horas sem duplicação.
+- compose.yaml (serviço banco e volume postgres_data) e .env.example (variáveis DB_*): Orquestração integrada do container postgres:15 com bind em 127.0.0.1:5432 e healthcheck usado como dependência do Backend.
+- README.md (seção Banco de Dados), banco/README.md e banco/COMANDOS_DOCKER_AVALIACAO.md: Documentação completa de execução, psql, persistência e avaliação.
+- Documentação de integração e testes (Drive do projeto): DER atualizado, contrato_integracao_v6_backend.md, especificacao_session_id.md, models.py, 05_consulta_entradas_previsao_t_t1.sql, 07_validacao_geral_sistema.sql e Relatorio_Testes_Homologacao_Docker.md.
 
 4. INTEGRAÇÃO COM OUTROS MÓDULOS
-Atuei diretamente como ponto focal de integração com os líderes de Backend (Victor Hugo) e Frontend (João Victor), definindo as queries de consumo dos gráficos, a consulta de entradas da IA (T e T-1h), as credenciais de acesso e as regras de persistência e exclusão do histórico de previsões.
+Atuei como ponto focal técnico do Banco de Dados junto às lideranças de Backend (Victor Hugo) e Frontend (João Victor e Cauã), alinhando o contrato JSON/SQL de entradas T e T-1h, o controle de idempotência (Idempotency-Key -> request_id), o isolamento por session_id, as chaves de acesso do Supabase e a orquestração unificada no compose.yaml da raiz.
 
 5. TESTES REALIZADOS
-- Execução da bateria automatizada de 7 testes (07_validacao_geral_sistema.sql): 100% de aprovação na contagem de 59.160 registros únicos, índices ativos, query do Backend, constraints NOT NULL/UNIQUE, bloqueio RLS e ciclo de inserção/rejeição de duplicata/limpeza;
-- Auditoria de performance com EXPLAIN ANALYZE comprovando Index Scan em 1.471 ms;
-- Testes completos de inicialização, população automática e persistência de volume no Docker.
+- Bateria automatizada PL/pgSQL (7/7 aprovados no Supabase): validação das 59.160 horas sem duplicatas, 6 índices ativos, query T/T-1h, constraints NOT NULL/UNIQUE, bloqueio RLS para anon e ciclo completo de INSERT/rejeição de duplicata 23505/DELETE;
+- Auditoria de plano de execução (EXPLAIN ANALYZE): comprovado Index Scan using idx_weather_goes_time_unique em 0,075 ms no Docker e 1,471 ms no Supabase (59.160 linhas);
+- Homologação full-stack Docker (11/11 aprovados): docker compose up --build -d, validação via psql (\dt, \dv, SELECT, INSERT -> down -> up -d comprovando persistência no volume postgres_data -> down -v para reset limpo), validação dos endpoints /health, /available-times, /weather-inputs, POST /predict (201 e idempotência 200), DELETE /predictions/<id> (204) e interface React em localhost:5173.
 
 6. DIFICULDADES E SOLUÇÕES
-- Dificuldade 1: Adequar o banco às mudanças de contrato do modelo de IA v6 mantendo zero impacto no Frontend. Solução: Refatoração da tabela resultados_previsoes_ia para 22 colunas com FKs opcionais e isolamento via RLS.
-- Dificuldade 2: Disponibilizar dados reais automaticamente no Docker sem violar a política de proteção de datasets e limite de 1 MB do hook pre-commit (scripts/check_staged.py). Solução: Criação de carga SQL pura de 146 KB (792 horas representativas reais) em banco/init/02_dados.sql e script separado para carga integral do CSV externo.
-- Dificuldade 3: Compatibilizar as roles do Supabase (anon, service_role) com a imagem limpa postgres:15 do Docker. Solução: Criação condicional das roles em bloco DO $$ na inicialização.
+- Dificuldade 1: Evolução do modelo de IA para a versão v6 exigindo persistência de 23 campos, idempotência e filtro por sessão sem quebrar consultas do Frontend. Solução: Refatoração completa de resultados_previsoes_ia com FKs opcionais ON DELETE SET NULL, constraint UNIQUE em request_id, coluna session_id indexada e isolamento via RLS.
+- Dificuldade 2: Disponibilizar dados reais automaticamente no Docker mantendo o repositório GitHub leve e rápido para clone. Solução: Geração de carga SQL pura de ~146 KB (792 horas reais representativas) em banco/init/02_dados.sql, mantendo a base integral de 59.160 horas no Supabase e via script opcional importar_dataset_completo.sql.
+- Dificuldade 3: Incompatibilidade inicial das roles nativas do Supabase (anon, authenticated, service_role) ao subir o mesmo DDL na imagem limpa postgres:15 do Docker. Solução: Criação condicional das roles via bloco DO $$ no início de 01_schema.sql, unificando 100% o schema entre local e nuvem.
 
 7. REFERÊNCIAS ÀS CONTRIBUIÇÕES
-Responsável técnico pela consolidação de todos os scripts finais em banco/init/, configurações Docker e documentação de integração do repositório.
+Commits principais no repositório oficial (victorhukra/projeto-integrador-monitoramento-ambiental, branch main):
+- fe6eb48 — feat(banco): adiciona modulo de banco de dados PostgreSQL 15, dados iniciais, Docker e docs individuais;
+- ece737b — docs(banco): padroniza pasta banco e adiciona secao PostgreSQL/psql no README;
+- Commit final de revisão (28/11/2026) — revisão de comentários SQL, documentação individual e preparação da entrega final (30/11/2026).

@@ -3,26 +3,26 @@ PROJETO: Monitoramento Ambiental com Imagens de Satélite (Londrina-PR)
 MÓDULO / GRUPO: Banco de Dados
 
 1. RESPONSABILIDADES ASSUMIDAS
-Colaboração na documentação inicial do módulo de Banco de Dados, catalogação do Dicionário de Dados das variáveis meteorológicas e apoio na formatação dos relatórios das primeiras etapas.
+Apoio pontual na documentação inicial do módulo de Banco de Dados, com foco na catalogação descritiva das variáveis meteorológicas (Dicionário de Dados) e auxílio na organização textual dos entregáveis iniciais.
 
 2. CONTRIBUIÇÕES REALIZADAS
-- Elaboração do Dicionário de Dados descrevendo o significado físico e a unidade de medida de cada coluna da tabela dataset_weather_goes (°C, %, hPa, m/s, mm) e caracteristicas_goes_stat;
-- Apoio na redação e organização dos documentos de planejamento inicial (Etapa 1) e relatório da Etapa 4;
-- Revisão textual das descrições das tabelas e apoio na preparação do material de apresentação da equipe.
+- Auxílio na descrição do Dicionário de Dados das variáveis climáticas da tabela dataset_weather_goes (significado físico e unidades de medida: °C, %, hPa, m/s e mm);
+- Apoio na organização e revisão textual dos documentos das etapas iniciais do módulo de Banco de Dados;
+- Conferência descritiva das nomenclaturas das colunas meteorológicas nos relatórios iniciais.
 
 3. ARQUIVOS E TRECHOS DE CÓDIGO
-- 01_Modelagem_e_DER/DER_Especificacao_Tecnica.md: Tabelas descritivas do Dicionário de Dados e explicação das variáveis meteorológicas de Londrina.
-- 04_Relatorios_e_Entregas/Relatorio_Tecnico_Etapa4_Integracao_Front_DB.md: Apoio na documentação da estrutura das tabelas e visão geral do banco.
+- 01_Modelagem_e_DER/DER_Especificacao_Tecnica.md (Drive do projeto): Apoio nas tabelas descritivas do Dicionário de Dados da tabela dataset_weather_goes.
+- 04_Relatorios_e_Entregas/Relatorio_Tecnico_Etapa4_Integracao_Front_DB.md (Drive do projeto): Apoio na revisão textual da documentação inicial.
 
 4. INTEGRAÇÃO COM OUTROS MÓDULOS
-O Dicionário de Dados auxiliou as demais equipes na identificação correta dos nomes das colunas e unidades de medida armazenadas no banco.
+O Dicionário de Dados inicial apoiou o alinhamento de nomenclatura e unidades de medida das colunas meteorológicas consultadas nas primeiras etapas do projeto.
 
 5. TESTES REALIZADOS
-- Conferência entre as colunas listadas no Dicionário de Dados e a estrutura exibida pelo comando \d no PostgreSQL;
-- Testes de visualização da View clima_atual e das tabelas via terminal psql.
+- Conferência documental entre os nomes das colunas descritas no Dicionário de Dados e as definições da tabela dataset_weather_goes nas etapas iniciais.
+- Não participou da etapa de conteinerização Docker, integração v6, bateria final de testes automatizados nem da apresentação prática integrada de 23/11/2026.
 
 6. DIFICULDADES E SOLUÇÕES
-- Dificuldade: Padronizar a documentação das unidades de medida meteorológicas para fácil entendimento de todos os grupos. Solução: Organização em tabelas Markdown detalhando coluna, tipo SQL e unidade física.
+- Dificuldade: Padronizar a descrição das unidades físicas das variáveis meteorológicas (como pressão em hPa e precipitação em mm) para leitura clara entre os módulos. Solução: Registro em tabelas descritivas contendo nome da coluna, tipo de dado e unidade correspondente.
 
 7. REFERÊNCIAS ÀS CONTRIBUIÇÕES
-Contribuições concentradas na documentação de dicionário de dados e relatórios das etapas iniciais em 01_Modelagem_e_DER/ e 04_Relatorios_e_Entregas/.
+Participação restrita ao apoio em documentação e dicionário de dados nas etapas iniciais do módulo (arquivos de documentação do Drive do grupo), sem commits de implementação SQL/Docker no repositório final.
