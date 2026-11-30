@@ -1,4 +1,25 @@
 GEOVANI KLOCHE MITER
 
-   - Auxiliou na codificação do front-end junto com Cauã Eiji Ogata,
-     contribuindo com a implementação das funcionalidades do sistema.
+
+- Ajudou na programação do front-end junto com Cauã Eiji Ogata,
+ participando da criação e implementação de algumasfuncionalidades
+ do sistema.
+- Colaborou com melhorias e ajustes nas páginas, buscando deixar
+ a interface mais organizada e facilitar o uso do sistema.
+
+
+Dificuldades encontradas:
+
+
+Durante o desenvolvimento do projeto, uma das dificuldades foi
+entender como o front-end se comunicava com as outras partes
+do sistema, principalmente com o back-end.
+
+Também tive algumas dificuldades na hora de implementar certas
+funcionalidades, sendo necessário testar, fazer alterações no
+código e corrigir alguns problemas até conseguir fazer tudo 
+funcionar corretamente.
+
+Outro desafio foi acompanhar as mudanças que surgiam durante o de
+senvolvimento e manter a comunicação com os outros integrantes
+para que o projeto continuasse avançando.
