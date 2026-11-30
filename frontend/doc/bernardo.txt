@@ -1,7 +1,12 @@
  BERNARDO
 
-   - Ficou responsável pelo design do sistema, desenhando o layout
-     inicial que serviu de base para a codificação das telas.
-   - Realizou a maior parte da correção visual da interface, como
-     cores, botões e ajustes de UI (interface do usuário) e UX
-     (experiência do usuário).
+- Ficou responsável pela parte visual do sistema e criou o layout inicial usado como base para as telas.
+- Ao longo do projeto, ajustou cores, botões, cartões e a organização das informações.
+- Contribuiu para destacar o resumo do dia, os gráficos e os dados da semana, facilitando a navegação pelo painel.
+- Trabalhou na aparência dos temas claro e escuro e nas animações dos gráficos.
+- Adaptou a disposição dos elementos para diferentes tamanhos de tela.
+Dificuldades encontradas.
+- Organizar as informações do painel sem deixá-lo visualmente carregado.
+- Escolher cores e sombras que mantivessem os cartões visíveis nos temas claro e escuro.
+- Ajustar os elementos para diferentes tamanhos de tela, pois mudanças de espaçamento e disposição nem sempre funcionavam bem em todas elas.
+- Definir animações para os gráficos sem tirar a atenção dos dados.
