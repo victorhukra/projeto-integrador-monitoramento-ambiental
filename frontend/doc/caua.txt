@@ -10,9 +10,6 @@ Cauã Eiji Ogata
    - Padronizei o tratamento de erros da interface, exibindo
      mensagens amigáveis ao usuário e mantendo o detalhe técnico
      apenas no console.
-   - Configurei o container da aplicação em conjunto com o grupo do
-     back-end, permitindo a execução integrada do banco, do back-end
-     e do front-end com o Docker Compose.
    - Realizei pesquisas sobre bibliotecas específicas utilizadas no
      projeto, avaliando quais atendiam melhor às necessidades do
      sistema.
