@@ -1,10 +1,32 @@
-CAUÃ EIJI OGATA
+Cauã Eiji Ogata
 
-   - Foi responsável pela maior parte da codificação do front-end,
-     implementando as telas, os componentes e a comunicação com o
-     banco de dados e com o back-end.
-   - Configurou o container da aplicação em conjunto com o grupo do
-     back-end, permitindo a execução integrada do sistema.
-   - Realizou pesquisas sobre bibliotecas específicas utilizadas no
+   - Fui responsável pela maior parte da codificação do front-end,
+     implementando as telas e os componentes da interface, como os
+     painéis de resumo, os gráficos, o mapa e a previsão
+     experimental.
+   - Implementei a comunicação do front-end com o banco de dados
+     , adaptando as consultas oficiais da equipe de banco,
+     e com o back-end, seguindo o contrato das rotas de previsão.
+   - Padronizei o tratamento de erros da interface, exibindo
+     mensagens amigáveis ao usuário e mantendo o detalhe técnico
+     apenas no console.
+   - Configurei o container da aplicação em conjunto com o grupo do
+     back-end, permitindo a execução integrada do banco, do back-end
+     e do front-end com o Docker Compose.
+   - Realizei pesquisas sobre bibliotecas específicas utilizadas no
      projeto, avaliando quais atendiam melhor às necessidades do
      sistema.
+
+
+Dificuldades encontradas:
+
+   A principal dificuldade foi integrar o front-end com dois módulos
+   diferentes ao mesmo tempo. Os dados do banco e as respostas do
+   back-end tinham formatos próprios, e qualquer mudança em um deles
+   afetava as telas. Para resolver isso, separei a comunicação em
+   arquivos específicos para o banco e para o back-end, o que
+   facilitou os ajustes ao longo do projeto.
+
+   Também precisei tratar os erros de forma clara para o usuário, já
+   que as mensagens técnicas do banco e da API não eram
+   compreensíveis.
